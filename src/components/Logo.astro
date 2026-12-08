@@ -1,0 +1,10 @@
+---
+// Client logo (C-011), original PNG, only on a light background. Links to the top of the homepage.
+import { Image } from "astro:assets";
+import logo from "../assets/logo-autoserv.png";
+interface Props { class?: string; eager?: boolean; }
+const { class: cls, eager = false } = Astro.props;
+---
+<a class:list={["logo", cls]} href="#top" aria-label="Ваш автосервіс у Львові, на початок сторінки">
+  <Image src={logo} alt="" width={200} height={75} loading={eager ? "eager" : "lazy"} decoding="async" />
+</a>

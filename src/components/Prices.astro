@@ -1,0 +1,30 @@
+---
+// Indicative prices (U-R006): 6 rows from /price-sto, note above the table, full price list is a future page.
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import CallStrip from "./CallStrip.astro";
+import { prices, futureNote } from "../data/site";
+---
+<Section id="prices" rec="U-R006,G-R008" class="section prices">
+  <div class="container prices__grid">
+    <div class="prices__head">
+      <h2 class="h2" data-reveal>Скільки це коштує?</h2>
+      <p class="prices__note" data-reveal style="--reveal-delay:60ms">Ціни орієнтовні, «від». Усі роботи — за фіксованими цінами сервісу.</p>
+    </div>
+    <table class="prices__table">
+      <caption class="visually-hidden">Орієнтовні ціни на роботи</caption>
+      <tbody>
+        {prices.map((p, i) => (
+          <tr class="prices__row" data-reveal style={`--reveal-delay:${Math.min(i * 40, 240)}ms`}>
+            <th scope="row" class="prices__name">{p.name}</th>
+            <td class="prices__price"><span class="prices__from">від</span> <span class="tnum">{p.price}</span>&nbsp;грн</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <div class="prices__foot">
+      <CallStrip class="prices__call" />
+      <FutureLink note={futureNote} class="prices__all">Повний прайс — 11 розділів</FutureLink>
+    </div>
+  </div>
+</Section>

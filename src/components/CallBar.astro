@@ -1,0 +1,26 @@
+---
+// Mobile call bar (U-R005): red 64px line at the bottom after the hero call line leaves the screen; hides at #contacts.
+import Icon from "./Icon.astro";
+import { contact } from "../data/site";
+---
+<div class="callbar" data-rec="U-R005,G-R006" data-callbar>
+  <a class="callbar__link" href={contact.phoneHref}>
+    <Icon name="phone" size={20} />
+    <span>Подзвонити</span>
+    <span class="callbar__num">{contact.phoneText}</span>
+  </a>
+</div>
+
+<script>
+  const bar = document.querySelector<HTMLElement>("[data-callbar]");
+  const line = document.querySelector<HTMLElement>("[data-callline]");
+  const end = document.getElementById("contacts");
+  if (bar && line && end && "IntersectionObserver" in window) {
+    bar.classList.add("is-managed");
+    let lineVisible = true;
+    let endVisible = false;
+    const update = () => bar.classList.toggle("is-shown", !lineVisible && !endVisible);
+    new IntersectionObserver(([e]) => { lineVisible = e.isIntersecting || e.boundingClientRect.top > 0; update(); }).observe(line);
+    new IntersectionObserver(([e]) => { endVisible = e.isIntersecting; update(); }).observe(end);
+  }
+</script>

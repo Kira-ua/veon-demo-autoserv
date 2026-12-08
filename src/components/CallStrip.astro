@@ -1,0 +1,12 @@
+---
+// Short red call line that ends an answer (symptom switcher, prices): the hero `.callline__call` recipe in one column.
+// Same tel: link as everywhere; «Подзвонити» + the number in the display face.
+import Icon from "./Icon.astro";
+import { contact } from "../data/site";
+interface Props { class?: string; }
+const { class: cls } = Astro.props;
+---
+<a class:list={["callstrip", cls]} href={contact.phoneHref}>
+  <span class="callstrip__label"><Icon name="phone" size={20} />Подзвонити</span>
+  <span class="callstrip__num">{contact.phoneText}</span>
+</a>

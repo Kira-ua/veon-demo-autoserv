@@ -1,0 +1,107 @@
+/* Hallmark · shape: hero, symptom switcher, offer, price table, trust, brands, extra, contact field · genre: modern-minimal · theme: custom · job: book · idea: "Сторінка відповідає на питання водія його ж словами, і кожна відповідь закінчується червоною лінією дзвінка з логотипа" · vibe: "прямо, по-майстерськи, світло, червона лінія"
+ * paper: #F2F3F5 · accent: #B30000 · display: Alumni Sans · body: Manrope · hero: H1 на всю ширину і червона лінія з номером, графіком та адресою, без зображення · nav: 4 якорі + 2 FutureLink + номер і «Подзвонити» · footer: світлий, логотип, контакти, якорі · imagery: none · signature: червона лінія дзвінка і перемикач «Що з авто?»
+ * axes: light/display-condensed/warm · posture: committed · surface: absolute · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E (no client photos), answered with large type, the red call line and real prices instead of imagery */
+/* Hallmark · waive 7b · --color-on-accent #FFFFFF on #B30000 (7.2:1) and the white focus ring on red · white is a fixed colour of the approved palette (veon-concept colors) and of the client's logo button style */
+/* Hallmark · finish F4 · .btn--inverse is used only on the red contact field (#contacts), where a red button would vanish; one filled primary per surface */
+/* Hallmark · waive 39b · .switcher__btn is 88px tall at 1440 · the symptom phrases are 40px display headings that open an answer (disclosure), not marketing buttons; height comes from the type */
+/* Hallmark · finish F6 · prices use tabular figures on the digits only (.tnum): in Alumni Sans tnum also widens the space between number and «грн» */
+/* Line 1 of this file is the Hallmark stamp (docs/process/hallmark.md); waivers go right below it. */
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts). */
+
+/* U+02BC (ʼ) is missing in Manrope: this face serves only that character from a system sans (Alumni Sans has it). */
+@font-face {
+  font-family: "Apostrophe Fallback";
+  src: local("Segoe UI"), local("Helvetica Neue"), local("Arial"), local("Roboto");
+  unicode-range: U+02BC;
+}
+/* Metric fallbacks keep text boxes close to the web fonts while they load (font-display: swap). */
+@font-face {
+  font-family: "Alumni Sans Fallback";
+  src: local("Arial Narrow"), local("Arial");
+  size-adjust: 74%;
+  ascent-override: 118%;
+  descent-override: 30%;
+}
+@font-face {
+  font-family: "Manrope Fallback";
+  src: local("Arial");
+  size-adjust: 103%;
+  ascent-override: 103%;
+  descent-override: 29%;
+}
+
+:root {
+  /* colour roles */
+  --color-bg: #F2F3F5;
+  --color-surface: #E6E8EB;
+  --color-text: #18191C;
+  --color-muted: #555A63;
+  --color-accent: #B30000;
+  --color-accent-pressed: #8E0000;
+  --color-on-accent: #FFFFFF;
+  --color-rule: #C8CBD0;
+  --color-control: #7C818A;
+  --color-accent-ink: var(--color-on-accent);
+  --color-focus: #18191C;
+  --color-focus-on-accent: #FFFFFF;
+
+  /* type */
+  --font-display: "Alumni Sans", "Alumni Sans Fallback", "Apostrophe Fallback", "Arial Narrow", sans-serif;
+  --font-body: "Manrope", "Apostrophe Fallback", "Manrope Fallback", system-ui, sans-serif;
+  --fs-h1: clamp(48px, 27.2px + 5.333vw, 104px);
+  --fs-h2: clamp(40px, 31.1px + 2.286vw, 64px);
+  --fs-phrase: clamp(28px, 23.5px + 1.143vw, 40px);
+  --fs-price: clamp(40px, 31.1px + 2.286vw, 64px);
+  --fs-number: clamp(40px, 31.1px + 2.286vw, 64px);
+  --fs-number-xl: clamp(44px, 31.1px + 3.81vw, 88px);
+  --fs-display-s: clamp(28px, 26.6px + 0.375vw, 32px); /* brand names, number in the short call line */
+  --fs-huge: clamp(120px, 75.4px + 11.43vw, 240px);
+  --fs-item: 24px; /* short list items without a note (trust) */
+  --fs-note: 16px; /* one-line explanation under a list item */
+  --fs-lead: clamp(18px, 17.3px + 0.19vw, 20px);
+  --fs-body: 18px;
+  --fs-small: 15px;
+  --fs-btn: 17px;
+  --lh-display: 0.95;
+  --lh-body: 1.6;
+  --display-word-gap: 0.06em; /* Alumni Sans space is 0.16em; +0.06em keeps condensed words apart */
+  --w-display: 800;
+  --w-strong: 600;
+  --w-body: 400;
+
+  /* space (4/8 scale) */
+  --s-1: 8px;
+  --s-2: 12px;
+  --s-3: 16px;
+  --s-4: 24px;
+  --s-5: 40px;
+  --s-6: 64px;
+  --s-7: 96px;
+  --s-8: 144px;
+  --section-gap: clamp(96px, 78px + 3vw, 144px);
+  --space: clamp(20px, 5vw, 80px);
+  --container: 1280px;
+  --gutter: 24px;
+
+  /* shape */
+  --radius: 2px;
+  --rule-w: 1px;
+  --header-h: 64px;
+  --callbar-h: 64px;
+  --btn-h: 52px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur-fast: 120ms;
+  --dur: 420ms;
+  --dur-switch: 220ms;
+  --dur-line: 650ms;
+}
+
+@media (min-width: 1024px) {
+  :root { --header-h: 72px; }
+}
+@media (max-width: 767px) {
+  :root { --dur-line: 450ms; }
+}

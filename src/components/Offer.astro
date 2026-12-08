@@ -1,0 +1,15 @@
+---
+// New-client offer (C-005): the condition in full, at body size, no footnotes.
+import Section from "./Section.astro";
+import CallButton from "./CallButton.astro";
+---
+<Section id="offer" class="section offer">
+  <div class="container offer__grid">
+    <p class="offer__zero" aria-hidden="true" data-reveal>0&nbsp;грн</p>
+    <div class="offer__body">
+      <h2 class="h2 offer__title" data-reveal>Вперше у нас? Заміна оливи — без оплати за роботу</h2>
+      <p class="offer__text" data-reveal style="--reveal-delay:60ms">Кожному новому клієнту при першому заїзді робота із заміни оливи в двигуні та масляного фільтра безкоштовна, якщо олива й фільтр куплені в сервісі.</p>
+      <div class="offer__cta" data-reveal style="--reveal-delay:120ms"><CallButton label="Подзвонити й записатися" /></div>
+    </div>
+  </div>
+</Section>

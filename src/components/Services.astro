@@ -1,0 +1,66 @@
+---
+// «Що з авто?» (U-R003): symptom switcher with a «від» price per problem + index of 10 service groups (future pages).
+// Without JS every answer is visible as a list; with JS one answer is open (aria-expanded / aria-controls).
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import CallStrip from "./CallStrip.astro";
+import { symptoms, serviceGroups, futureNote } from "../data/site";
+---
+<Section id="services" rec="U-R003,G-R005" class="section services">
+  <div class="container">
+    <h2 class="h2" data-reveal>Що з авто?</h2>
+    <p class="services__intro muted" data-reveal style="--reveal-delay:60ms">Оберіть, що турбує, — покажемо, з чого почати і скільки це коштує.</p>
+
+    <div class="switcher" data-switcher>
+      {symptoms.map((s, i) => (
+        <div class="switcher__item" style={`--row:${i + 1}`}>
+          <h3 class="switcher__q">
+            <button class="switcher__btn" type="button" id={`sym-btn-${s.id}`} aria-expanded={i === 0 ? "true" : "false"} aria-controls={`sym-${s.id}`} data-switch-btn>
+              {s.phrase}
+            </button>
+          </h3>
+          <div class:list={["switcher__panel", i === 0 && "is-open"]} id={`sym-${s.id}`} role="region" aria-labelledby={`sym-btn-${s.id}`} data-switch-panel>
+            <div class="switcher__answer">
+              <p class="switcher__service">{s.service}</p>
+              <p class="switcher__price">{s.price}</p>
+              {s.priceNote && <p class="switcher__note">{s.priceNote}</p>}
+              <p class="switcher__text">{s.text}</p>
+              <div class="switcher__actions">
+                <CallStrip class="switcher__call" />
+                {s.offerLink && <a class="tlink switcher__more" href="#offer">Умови акції</a>}
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="groups">
+      <h3 class="groups__title" data-reveal>Усі напрямки роботи</h3>
+      <ul class="groups__list" role="list">
+        {serviceGroups.map((g) => (
+          <li class="groups__item"><FutureLink note={futureNote} class="groups__link">{g}</FutureLink></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</Section>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-switcher]");
+  if (root) {
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-switch-btn]"));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-switch-panel]"));
+    const open = (idx: number) => {
+      buttons.forEach((b, i) => b.setAttribute("aria-expanded", String(i === idx)));
+      panels.forEach((p, i) => {
+        const on = i === idx;
+        p.classList.toggle("is-open", on);
+        p.hidden = !on;
+      });
+    };
+    root.classList.add("is-ready");
+    open(Math.max(0, buttons.findIndex((b) => b.getAttribute("aria-expanded") === "true")));
+    buttons.forEach((b, i) => b.addEventListener("click", () => open(i)));
+  }
+</script>

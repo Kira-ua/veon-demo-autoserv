@@ -1,0 +1,21 @@
+---
+// «А мою марку візьмете?»: 36 brands from the client's homepage (C-006) as display-type text, one flow per region, no logos and no links.
+import Section from "./Section.astro";
+import { brands } from "../data/site";
+---
+<Section id="brands" class="section brands">
+  <div class="container">
+    <h2 class="h2" data-reveal>А мою марку візьмете?</h2>
+    <p class="brands__lead" data-reveal style="--reveal-delay:60ms">Так — легкові авто всіх марок, бензинові й дизельні. Серед них:</p>
+    <div class="brands__groups">
+      {brands.map((g, i) => (
+        <div class="brands__group" data-reveal style={`--reveal-delay:${i * 60}ms`}>
+          <h3 class="brands__region">{g.region} <span class="muted">({g.list.length})</span></h3>
+          <ul class="brands__flow" role="list">
+            {g.list.map((b) => <li>{b}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</Section>

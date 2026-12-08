@@ -1,0 +1,11 @@
+---
+// The single primary action of every block: a call. `inverse` is the white button on the red contact field.
+import Icon from "./Icon.astro";
+import { contact } from "../data/site";
+interface Props { label?: string; inverse?: boolean; class?: string; withNumber?: boolean; }
+const { label = "Подзвонити", inverse = false, class: cls, withNumber = false } = Astro.props;
+---
+<a class:list={["btn", inverse && "btn--inverse", cls]} href={contact.phoneHref}>
+  <Icon name="phone" size={20} />
+  <span>{label}</span>{withNumber && <span class="btn__num">{contact.phoneText}</span>}
+</a>

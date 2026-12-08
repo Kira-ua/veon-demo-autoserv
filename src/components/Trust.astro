@@ -1,0 +1,21 @@
+---
+// «Чи не буде сюрпризів у рахунку?»: only C-003 and C-004. No reviews or ratings (none exist yet).
+import Section from "./Section.astro";
+import { trust } from "../data/site";
+---
+<Section id="trust" class="section trust">
+  <div class="container trust__grid">
+    <div class="trust__head">
+      <h2 class="h2" data-reveal>Чи не буде сюрпризів у рахунку?</h2>
+      <p class="trust__big" data-reveal style="--reveal-delay:60ms"><span class="trust__num">20+</span> <span class="trust__cap">автомеханіків різного профілю</span></p>
+    </div>
+    <ul class="trust__list" role="list">
+      {trust.map((t, i) => (
+        <li class:list={["trust__item", t.note ? "trust__item--main" : "trust__item--minor"]} data-reveal style={`--reveal-delay:${Math.min(i * 40, 240)}ms`}>
+          <span class="trust__title">{t.title}</span>
+          {t.note && <span class="trust__note">{t.note}</span>}
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>

@@ -1,0 +1,87 @@
+---
+// Sticky header: logo → #top, 4 anchors + 2 future pages (U-R011), number as text (≥1200px) and the call button.
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import CallButton from "./CallButton.astro";
+import { contact, nav, futureNav, futureNote } from "../data/site";
+---
+<header class="site-header" data-header>
+  <div class="container site-header__bar">
+    <Logo class="site-header__logo" eager />
+    <nav class="site-nav" id="site-nav" aria-label="Головне меню" data-rec="U-R011" data-nav>
+      <ul class="site-nav__list" role="list">
+        {nav.map((item) => (
+          <li><a class="site-nav__link" href={item.href} data-nav-link>{item.label}</a></li>
+        ))}
+        {futureNav.map((label) => (
+          <li><FutureLink note={futureNote} class="site-nav__link site-nav__future">{label}</FutureLink></li>
+        ))}
+      </ul>
+      <div class="site-nav__contacts">
+        <a class="site-nav__phone" href={contact.phoneHref}>{contact.phoneText}</a>
+        <a class="site-nav__mail" href={contact.emailHref}>{contact.email}</a>
+      </div>
+    </nav>
+    <div class="site-header__actions">
+      <a class="site-header__number" href={contact.phoneHref}>{contact.phoneText}</a>
+      <CallButton class="site-header__call" />
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+        <span class="menu-toggle__open"><Icon name="menu" size={24} /></span>
+        <span class="menu-toggle__close"><Icon name="close" size={24} /></span>
+        <span class="visually-hidden" data-menu-label>Відкрити меню</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+  const navEl = document.querySelector<HTMLElement>("[data-nav]");
+  const label = document.querySelector<HTMLElement>("[data-menu-label]");
+  if (toggle && navEl && label) {
+    const isOpen = () => toggle.getAttribute("aria-expanded") === "true";
+    // Focus order inside the open sheet: close button (top right) → menu items → phone, e-mail → back to the button.
+    const focusables = () => [toggle, ...Array.from(navEl.querySelectorAll<HTMLElement>("a[href], [tabindex='0']"))];
+    // Page behind the sheet is out of reach for Tab and screen readers while the menu is open.
+    const behind = () => Array.from(document.querySelectorAll<HTMLElement>("main, .site-footer, [data-callbar], .site-header__logo, .site-header__call"));
+    const set = (open: boolean, moveFocus = false) => {
+      toggle.setAttribute("aria-expanded", String(open));
+      label.textContent = open ? "Закрити меню" : "Відкрити меню";
+      document.documentElement.classList.toggle("menu-open", open);
+      behind().forEach((el) => { el.inert = open; });
+      if (open && moveFocus) focusables()[1]?.focus();
+    };
+    toggle.addEventListener("click", () => set(!isOpen(), true));
+    navEl.addEventListener("click", (e) => {
+      if (isOpen() && (e.target as HTMLElement).closest("a")) set(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (!isOpen()) return;
+      if (e.key === "Escape") { set(false); toggle.focus(); return; }
+      if (e.key !== "Tab") return;
+      const list = focusables();
+      const i = list.indexOf(document.activeElement as HTMLElement);
+      const next = i === -1 ? 0 : (i + (e.shiftKey ? -1 : 1) + list.length) % list.length;
+      e.preventDefault();
+      list[next].focus();
+    });
+    window.matchMedia("(min-width: 1024px)").addEventListener("change", (m) => { if (m.matches) set(false); });
+  }
+
+  // Active anchor: red 2px line under the nav item of the section in view.
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]"));
+  const targets = links.map((a) => document.querySelector<HTMLElement>(a.hash)).filter((el): el is HTMLElement => !!el);
+  if ("IntersectionObserver" in window && targets.length) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        links.forEach((a) => {
+          if (a.hash === "#" + e.target.id) a.setAttribute("aria-current", "location");
+          else a.removeAttribute("aria-current");
+        });
+      }
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    targets.forEach((t) => io.observe(t));
+  }
+</script>

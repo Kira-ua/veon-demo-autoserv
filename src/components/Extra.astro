@@ -1,0 +1,22 @@
+---
+// «А якщо потрібен не ремонт?»: side services from products_services; auto parts is a future page.
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import { extra, futureNote } from "../data/site";
+---
+<Section id="extra" class="section extra">
+  <div class="container extra__grid">
+    <h2 class="h2" data-reveal>А якщо потрібен не ремонт?</h2>
+    <div>
+      <ul class="extra__list" role="list">
+        {extra.map((e, i) => (
+          <li class="extra__item" data-reveal style={`--reveal-delay:${i * 40}ms`}>
+            <span class="extra__name">{e.name}</span>
+            {e.note && <span class="extra__note">{e.note}</span>}
+          </li>
+        ))}
+      </ul>
+      <p class="extra__more"><FutureLink note={futureNote}>Автозапчастини</FutureLink></p>
+    </div>
+  </div>
+</Section>

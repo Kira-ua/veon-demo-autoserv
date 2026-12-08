@@ -1,0 +1,27 @@
+---
+// First screen (U-R002): H1, one sentence, and the red call line from the logo with number, hours and address.
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+import { contact } from "../data/site";
+---
+<Section id="hero" rec="U-R002,G-R004" class="hero">
+  <div class="container hero__head">
+    <h1 class="hero__title">СТО у Львові: ремонт і ТО <span class="hero__l2">легкових авто всіх марок</span></h1>
+    <p class="hero__lead">Бензинові й дизельні авто з Європи, Азії та Північної Америки. Фіксовані ціни та офіційна гарантія на роботи.</p>
+  </div>
+  <div class="callline" data-callline>
+    <a class="callline__call" href={contact.phoneHref}>
+      <span class="callline__label"><Icon name="phone" size={20} />Подзвонити</span>
+      <span class="callline__num">{contact.phoneText}</span>
+    </a>
+    <p class="callline__hours"><span class="callline__cap">Працюємо</span> <span class="callline__val">{contact.hours}</span></p>
+    <p class="callline__addr">
+      <span class="callline__cap">Адреса</span>
+      <span class="callline__val">{contact.address}</span>
+      <a class="callline__route" href={contact.mapHref} target="_blank" rel="noopener">Маршрут<span class="visually-hidden"> (Google Maps, нова вкладка)</span></a>
+    </p>
+  </div>
+  <div class="container hero__foot">
+    <a class="hero__next" href="#services"><span>Що з авто? Підкажемо, з чого почати</span><Icon name="down" size={20} /></a>
+  </div>
+</Section>

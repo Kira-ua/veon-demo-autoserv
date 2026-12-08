@@ -1,0 +1,32 @@
+---
+// Final red field (U-R004): number, hours, address with route, e-mail. Logo never sits on red.
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+import { contact } from "../data/site";
+---
+<Section id="contacts" rec="U-R004,G-R007" class="contacts">
+  <div class="container contacts__grid">
+    <h2 class="h2 contacts__title" data-reveal>Де ви і коли працюєте?</h2>
+    <a class="contacts__phone" href={contact.phoneHref} data-reveal style="--reveal-delay:60ms">
+      <span class="contacts__label"><Icon name="phone" size={20} />Подзвонити</span>
+      <span class="contacts__num">{contact.phoneText}</span>
+    </a>
+    <dl class="contacts__facts">
+      <div class="contacts__fact" data-reveal style="--reveal-delay:120ms">
+        <dt>Графік</dt>
+        <dd>{contact.hours}</dd>
+      </div>
+      <div class="contacts__fact" data-reveal style="--reveal-delay:160ms">
+        <dt>Адреса</dt>
+        <dd>
+          <address>{contact.address}</address>
+          <a class="btn btn--inverse contacts__route" href={contact.mapHref} target="_blank" rel="noopener"><Icon name="route" size={20} /><span>Прокласти маршрут</span><span class="visually-hidden"> (Google Maps, нова вкладка)</span></a>
+        </dd>
+      </div>
+      <div class="contacts__fact" data-reveal style="--reveal-delay:200ms">
+        <dt>Пошта</dt>
+        <dd><a class="contacts__mail" href={contact.emailHref}>{contact.email}</a></dd>
+      </div>
+    </dl>
+  </div>
+</Section>

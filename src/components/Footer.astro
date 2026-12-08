@@ -1,0 +1,24 @@
+---
+// Light footer (U-R004): logo, anchors, contacts, hours, address. No contractor link (C-023).
+import Logo from "./Logo.astro";
+import { contact, nav } from "../data/site";
+---
+<footer class="site-footer" data-rec="U-R004">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <Logo />
+      <p class="site-footer__copy muted">© 2026 Ваш автосервіс</p>
+    </div>
+    <nav class="site-footer__nav" aria-label="Розділи сторінки">
+      <ul role="list">
+        {nav.map((n) => <li><a class="tlink" href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="site-footer__contacts">
+      <a class="site-footer__phone" href={contact.phoneHref}>{contact.phoneText}</a>
+      <a class="tlink" href={contact.emailHref}>{contact.email}</a>
+      <p>{contact.hours}</p>
+      <p>{contact.address}</p>
+    </div>
+  </div>
+</footer>

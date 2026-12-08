@@ -1,0 +1,50 @@
+---
+// Homepage of «Ваш автосервіс» (design/concept.md). The only page of the demo.
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Services from "../components/Services.astro";
+import Offer from "../components/Offer.astro";
+import Prices from "../components/Prices.astro";
+import Trust from "../components/Trust.astro";
+import Brands from "../components/Brands.astro";
+import Extra from "../components/Extra.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import CallBar from "../components/CallBar.astro";
+import { contact } from "../data/site";
+
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "AutoRepair",
+  name: contact.name,
+  telephone: "+380662651929",
+  email: contact.email,
+  openingHours: "Mo-Sa 10:00-19:00",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "вул. Зелена, 20",
+    addressLocality: "Львів",
+    addressCountry: "UA",
+  },
+  areaServed: "Львів",
+};
+---
+<Base
+  lang="uk"
+  title="СТО у Львові — ремонт і ТО легкових авто всіх марок | Ваш автосервіс"
+  description="Діагностика, ТО, ремонт двигуна й ходової, автоелектрика, шиномонтаж і кузовний ремонт у Львові. Орієнтовні ціни на сайті. Пн–Сб 10:00–19:00. (066) 265-19-29."
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <Header slot="header" />
+  <Hero />
+  <Services />
+  <Offer />
+  <Prices />
+  <Trust />
+  <Brands />
+  <Extra />
+  <Contacts />
+  <Footer slot="footer" />
+  <CallBar slot="footer" />
+</Base>
